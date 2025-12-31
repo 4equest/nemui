@@ -1,0 +1,28 @@
+[project]
+name = "nemui-sound"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.12"
+dependencies = [
+    "librosa>=0.11.0",
+    "numpy>=2.3.5",
+    "scipy>=1.16.3",
+    "soundfile>=0.13.1",
+]
+
+[project.scripts]
+nemui = "nemui_sound.cli:main"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.407",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
