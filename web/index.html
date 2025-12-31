@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nemui Sound - Web</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Nemui Sound <span class="badge">Web</span></h1>
+            <p class="subtitle">Spectral Panning Steganography</p>
+        </header>
+
+        <main>
+            <section class="card input-section">
+                <h2>1. Inputs</h2>
+
+                <div class="drop-zone" id="target-drop-zone">
+                    <div class="icon">🎤</div>
+                    <div class="label">Target Audio (Voice)</div>
+                    <div class="sub-label">Drag & drop or Click</div>
+                    <input type="file" id="target-input" accept="audio/*">
+                    <div class="file-info" id="target-file-info"></div>
+                </div>
+
+                <div class="drop-zone" id="cover-drop-zone">
+                    <div class="icon">🌊</div>
+                    <div class="label">Cover Audio (Optional)</div>
+                    <div class="sub-label">If empty, pink noise is used</div>
+                    <input type="file" id="cover-input" accept="audio/*">
+                    <div class="file-info" id="cover-file-info"></div>
+                </div>
+            </section>
+
+            <section class="card settings-section">
+                <h2>2. Settings</h2>
+                <div class="control-group">
+                    <label for="threshold">Mask Threshold (dB)</label>
+                    <input type="range" id="threshold" min="-60" max="0" value="-30" step="1">
+                    <span class="value-display" id="threshold-val">-30 dB</span>
+                </div>
+                <div class="control-group">
+                    <label for="boost">Center Boost (dB)</label>
+                    <input type="range" id="boost" min="0" max="12" value="0" step="0.5">
+                    <span class="value-display" id="boost-val">0 dB</span>
+                </div>
+                <div class="control-grid">
+                    <div class="control-group">
+                        <label for="n-fft">FFT Window (N_FFT)</label>
+                        <select id="n-fft">
+                            <option value="1024">1024</option>
+                            <option value="2048" selected>2048</option>
+                            <option value="4096">4096</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="hop-length">Hop Length</label>
+                        <select id="hop-length">
+                            <option value="256">256</option>
+                            <option value="512" selected>512</option>
+                            <option value="1024">1024</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <button id="process-btn" class="primary-btn" disabled>Embed & Process</button>
+                <div id="progress-container" class="progress-container hidden">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="status-msg" class="status-msg">Ready</div>
+            </section>
+
+            <section class="card result-section hidden" id="result-section">
+                <h2>3. Result</h2>
+
+                <div class="result-player">
+                    <h3>Stego Audio (Stereo)</h3>
+                    <p class="desc">Should sound like noise/cover.</p>
+                    <canvas id="stego-spectrogram" width="600" height="150" class="spectrogram"></canvas>
+                    <audio id="stego-audio" controls></audio>
+                    <button id="download-btn" class="secondary-btn">Download WAV</button>
+                </div>
+
+                <div class="result-player">
+                    <h3>Mono Check (Simulation)</h3>
+                    <p class="desc">Simulates L+R mixdown. Target should appear.</p>
+                    <canvas id="mono-spectrogram" width="600" height="150" class="spectrogram"></canvas>
+                    <audio id="mono-audio" controls></audio>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Runs entirely in your browser. No data is uploaded.</p>
+        </footer>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
